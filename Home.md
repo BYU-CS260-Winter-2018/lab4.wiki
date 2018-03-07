@@ -10,7 +10,7 @@ npm install
 
 This will install the required dependencies for Express and body-parser.
 
-#@ Getting and adding items
+## Getting and adding items
 
 In `server.js`, add the following code:
 
