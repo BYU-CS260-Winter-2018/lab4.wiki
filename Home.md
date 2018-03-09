@@ -55,7 +55,7 @@ This is similar to what we did with the XKCD app in Vue. When the Vue component 
 
 ```
     getItems: function() {
-      axios.get("http://localhost:3000/api/items").then(response => {
+      axios.get("/api/items").then(response => {
 	this.items = response.data;
 	return true;
       }).catch(err => {
@@ -69,7 +69,7 @@ To add items, modify the `addItems` method as follows:
 
 ```
     addItem: function() {
-      axios.post("http://localhost:3000/api/items", {
+      axios.post("/api/items", {
 	text: this.text,
 	completed: false
       }).then(response => {
@@ -107,7 +107,7 @@ On the client side, modify the `completeItem` method in `script.js` as follows:
 
 ```
     completeItem: function(item) {
-      axios.put("http://localhost:3000/api/items/" + item.id, {
+      axios.put("/api/items/" + item.id, {
 	text: item.text,
 	completed: !item.completed,
       }).then(response => {
@@ -142,7 +142,7 @@ In `script.js`, modify `deleteItem` as follows:
 
 ```
     deleteItem: function(item) {
-      axios.delete("http://localhost:3000/api/items/" + item.id).then(response => {
+      axios.delete("/api/items/" + item.id).then(response => {
 	this.getItems();
 	return true;
       }).catch(err => {
@@ -193,7 +193,7 @@ Next, we need to update `completeItem` in `script.js`:
 
 ```
     completeItem: function(item) {
-      axios.put("http://localhost:3000/api/items/" + item.id, {
+      axios.put("/api/items/" + item.id, {
 	text: item.text,
 	completed: !item.completed,
 	orderChange: false,
@@ -208,7 +208,7 @@ The only change here is to set `orderChange` to false when we send the PUT reque
 
 ```
     dropItem: function(item) {
-      axios.put("http://localhost:3000/api/items/" + this.drag.id, {
+      axios.put("/api/items/" + this.drag.id, {
 	text: this.drag.text,
 	completed: this.drag.completed,
 	orderChange: true,
