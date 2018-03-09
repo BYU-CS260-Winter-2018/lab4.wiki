@@ -43,7 +43,7 @@ app.listen(3000, () => console.log('Server listening on port 3000!'))
 
 This should look familiar, since it is very similar to the activity we did to learn Node and Express. We've created two API endpoints. The first one, at `/api/items`, gets the current list of items, which starts as an empty list. The second one, uses the same URL, but the POST method, and it allows the caller to create a new item in the list. Note that we have not done error checking to be sure the required elements in the request body are present. 
 
-Now, in `public/scripts.js`, add a computed property:
+Now, in `public/scripts.js`, add a function that is called when the Vue component is created:
 
 ```
   created: function() {
